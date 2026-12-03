@@ -134,52 +134,23 @@ h1 {
 }
 .button-primary:hover { background: var(--forest-deep); transform: translateY(-1px); }
 .button-secondary { border: 1px solid var(--line); }
-.release-note { color: #738279; font-size: 0.82rem; margin: 18px 0 0; }
-.hero-visual {
-  align-items: center;
-  background:
-    radial-gradient(circle at 78% 14%, rgba(143, 223, 160, 0.2), transparent 28%),
-    linear-gradient(150deg, #0b5941, var(--forest-deep));
-  border-radius: 36px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 690px;
-  overflow: hidden;
-  padding: 34px 28px 42px;
-  position: relative;
-}
-.visual-heading {
-  color: #f3f7ee;
-  font-size: clamp(1.4rem, 2.3vw, 2.1rem);
-  letter-spacing: -0.045em;
-  line-height: 1.08;
-  margin: 0 0 26px;
-  max-width: 420px;
-  text-align: center;
-}
-.phone-preview {
-  background: linear-gradient(145deg, #303b37, #0d1210);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 42px;
-  box-shadow: 0 28px 42px rgba(0, 0, 0, 0.36);
-  padding: 10px;
-  width: min(80%, 350px);
-}
-.phone-screen-single {
-  aspect-ratio: 1 / 2;
-  border-radius: 32px;
-  overflow: hidden;
-  position: relative;
-  width: 100%;
-}
-.single-shot {
+.hero-film {
+  aspect-ratio: 9 / 16;
+  background: var(--forest-deep);
+  border-radius: 26px;
+  box-shadow: 0 16px 44px rgba(7, 60, 45, 0.18);
   display: block;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  width: 100%;
+  height: auto;
+  justify-self: center;
+  object-fit: contain;
+  width: min(100%, 382px);
 }
+.hero-film:focus-visible, .store-download:focus-visible, .button:focus-visible {
+  outline: 3px solid #337741;
+  outline-offset: 4px;
+}
+a.store-download small { color: var(--forest); font-weight: 700; }
+a.store-download:hover small { text-decoration: underline; }
 .proof-strip {
   align-items: center;
   background: transparent;
@@ -516,11 +487,11 @@ footer p { color: rgba(255, 255, 255, 0.72); margin-bottom: 0; text-align: cente
 @media (max-width: 900px) {
   .site-header nav a:not(.language-link) { display: none; }
   .site-header { grid-template-columns: 1fr auto 1fr; }
-  .hero { grid-template-columns: 1fr; padding-top: 72px; }
+  .hero { grid-template-columns: 1fr; padding-top: 44px; }
   .hero-copy { text-align: center; }
   .hero-lead { margin-inline: auto; }
   .hero-actions { justify-content: center; }
-  .hero-visual { margin: 10px auto 0; width: min(100%, 620px); }
+  .hero { gap: 30px; }
   .section-heading { grid-template-columns: 1fr; }
   .section-heading .eyebrow,
   .section-heading h2,
@@ -546,8 +517,11 @@ footer p { color: rgba(255, 255, 255, 0.72); margin-bottom: 0; text-align: cente
   .header-tagline { font-size: 0.74rem; grid-column: 1 / -1; grid-row: 2; white-space: normal; }
   .brand img { height: 42px; width: 42px; }
   h1 { font-size: clamp(3.1rem, 17vw, 4.5rem); }
-  .hero-visual { min-height: 650px; padding: 32px 16px 36px; }
-  .phone-preview { width: min(82%, 300px); }
+  .hero { min-height: 0; padding-block: 34px 46px; }
+  .hero-copy h1 { font-size: clamp(2.6rem, 11vw, 3.8rem); margin-bottom: 16px; }
+  .hero-copy .eyebrow { margin-bottom: 12px; }
+  .hero-actions { margin-top: 20px; }
+  .hero-film { width: min(100%, 350px); border-radius: 20px; }
   .proof-strip { align-items: stretch; flex-direction: column; padding: 16px 20px 26px; }
   .proof-strip span { max-width: none; width: 100%; }
   .features { padding-bottom: 90px; padding-top: 90px; }

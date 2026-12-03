@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { HeroFilm } from './HeroFilm';
 import { LanguageSetter } from './LanguageSetter';
 import { SiteFooter, SiteHeader } from './PageChrome';
 
@@ -10,11 +11,8 @@ const content = {
     heroEyebrow: 'Vorratsplanung, die sich nach Alltag anfühlt',
     heroTitle: 'Simple Prep: Vorräte einfach im Blick',
     heroText: 'Plane für deinen Haushalt, behalte Mengen und Mindesthaltbarkeitsdaten im Blick und baue fehlende Vorräte in deinem Tempo auf.',
-    primary: 'Funktionen ansehen',
-    secondary: 'Frage stellen',
-    release: 'Bald für Android und iOS',
-    imageAlt: 'Simple-Prep-Ansicht der persönlichen Vorräte',
-    imageHeading: 'Deine Vorsorge auf einen Blick',
+    download: 'Kostenlos im App Store laden',
+    featuresLink: 'Funktionen ansehen',
     proof: ['Kein Konto nötig', 'Lokale Datenspeicherung', 'Schrittweise, einfach und übersichtlich'],
     sectionEyebrow: 'Planen - Verwalten - Vorsorgen',
     sectionTitle: 'Dein Vorrat - klar organisiert',
@@ -36,18 +34,15 @@ const content = {
     localLink: 'Datenschutz im Detail →',
     platformEyebrow: '',
     platformTitle: 'Simple Prep für dein Smartphone',
-    platformText: 'Die Veröffentlichung für Android und iOS wird vorbereitet. Danach kannst du Simple Prep kostenlos herunterladen.',
+    platformText: 'Simple Prep ist für iPhone und iPad verfügbar. Die Android-Version ist in Vorbereitung.',
     storeSoon: 'Demnächst verfügbar',
   },
   en: {
     heroEyebrow: 'Supply planning that fits everyday life',
     heroTitle: 'Stay prepared, keep it simple',
     heroText: 'Plan for your household, keep quantities and best-before dates in view, and build up missing supplies at your own pace.',
-    primary: 'Explore features',
-    secondary: 'Ask a question',
-    release: 'Coming soon to Android and iOS · Available in English and German',
-    imageAlt: 'Simple Prep preview showing personal supplies',
-    imageHeading: 'Your preparedness at a glance',
+    download: 'Download free on the App Store',
+    featuresLink: 'Explore features',
     proof: ['No account required', 'Local data storage', 'Step by step, simple and clear'],
     sectionEyebrow: 'Plan - Organize - Prepare',
     sectionTitle: 'Your supplies. Clearly organized.',
@@ -69,7 +64,7 @@ const content = {
     localLink: 'Privacy details →',
     platformEyebrow: 'For Android and iOS',
     platformTitle: 'Simple Prep for your smartphone',
-    platformText: 'The Android and iOS release is being prepared. Once available, you will be able to download Simple Prep for free.',
+    platformText: 'Simple Prep is available for iPhone and iPad. The Android version is in preparation.',
     storeSoon: 'Coming soon',
   },
 } as const;
@@ -172,6 +167,9 @@ function FeatureVisual({ index, language }: { index: number; language: Language 
 export function HomePage({ language }: { language: Language }) {
   const copy = content[language];
   const de = language === 'de';
+  const storeUrl = de
+    ? 'https://apps.apple.com/de/app/simple-prep/id6829532677'
+    : 'https://apps.apple.com/de/app/simple-prep/id6829532677?l=en-GB';
   const structuredData = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -199,7 +197,8 @@ export function HomePage({ language }: { language: Language }) {
           ? 'Vorrats-App für Haushalt und Vorsorge: Vorräte planen, Mindesthaltbarkeitsdaten überwachen, Reichweiten berechnen und Einkäufe organisieren.'
           : 'A household supply app for planning stock, tracking best-before dates, calculating coverage and organizing shopping.',
         applicationCategory: 'LifestyleApplication',
-        operatingSystem: 'Android, iOS',
+        operatingSystem: 'iOS, iPadOS',
+        downloadUrl: storeUrl,
         isAccessibleForFree: true,
         inLanguage: ['de', 'en'],
         image: 'https://simpleprep.de/brand/feature-graphic.png',
@@ -222,26 +221,11 @@ export function HomePage({ language }: { language: Language }) {
           <h1>{copy.heroTitle}</h1>
           <p className="hero-lead">{copy.heroText}</p>
           <div className="hero-actions">
-            <a className="button button-primary" href="#funktionen">{copy.primary}</a>
-            <Link className="button button-secondary" href={de ? '/de/support' : '/en/support'}>{copy.secondary}</Link>
-          </div>
-          <p className="release-note">{copy.release}</p>
-        </div>
-        <div className="hero-visual">
-          <h2 className="visual-heading">{copy.imageHeading}</h2>
-          <div className="phone-preview">
-            <div className="phone-screen-single" role="img" aria-label={copy.imageAlt}>
-              <Image
-                className="single-shot"
-                src={de ? '/screens/supplies-preview-de.png' : '/screens/supplies-preview-en.png'}
-                alt=""
-                width={410}
-                height={820}
-                priority
-              />
-            </div>
+            <a className="button button-primary" href={storeUrl}>{copy.download}</a>
+            <a className="button button-secondary" href="#funktionen">{copy.featuresLink}</a>
           </div>
         </div>
+        <HeroFilm language={language} />
       </section>
       <section className="platform-section" aria-labelledby="platform-title">
         <div className="platform-crest">
@@ -257,14 +241,14 @@ export function HomePage({ language }: { language: Language }) {
           <h2 id="platform-title">{copy.platformTitle}</h2>
           <p>{copy.platformText}</p>
           <div className="store-link-grid" aria-label={de ? 'Store-Verlinkungen' : 'Store links'}>
+            <a className="store-link-slot store-download" href={storeUrl}>
+              <span>iOS</span>
+              <strong>App Store</strong>
+              <small>{de ? 'Kostenlos herunterladen' : 'Download for free'} →</small>
+            </a>
             <div className="store-link-slot">
               <span>Android</span>
               <strong>Google Play</strong>
-              <small>{copy.storeSoon}</small>
-            </div>
-            <div className="store-link-slot">
-              <span>iOS</span>
-              <strong>App Store</strong>
               <small>{copy.storeSoon}</small>
             </div>
           </div>
